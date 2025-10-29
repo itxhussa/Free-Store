@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Free Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>My Free Store</h1>
+  <button id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button>
+</header>
+
+<section id="products"></section>
+
+<!-- Cart Sidebar -->
+<aside id="cart-sidebar" class="hidden">
+  <div class="cart-header">
+    <h2>Shopping Cart</h2>
+    <button id="close-cart">✖</button>
+  </div>
+  <ul id="cart-items"></ul>
+  <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+  <button id="checkout-btn" class="primary">Proceed to Checkout</button>
+</aside>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="modal hidden">
+  <div class="modal-content">
+    <span id="close-modal" class="close">✖</span>
+    <h2>Checkout</h2>
+    <form id="checkout-form">
+      <label>Name <input type="text" name="name" required /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Address <textarea name="address" required></textarea></label>
+
+      <!-- === PAYMENT INTEGRATION GOES HERE === -->
+      <div id="payment-element">
+        <!-- Stripe/PayPal elements will be injected here -->
+        <p style="color:#777;font-style:italic;">
+          (Your payment button or card form will appear here after you add a gateway)
+        </p>
+      </div>
+
+      <button type="submit" class="primary">Pay Now</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 My Free Store – <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
